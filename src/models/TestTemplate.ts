@@ -22,6 +22,9 @@ const TestTemplateSchema = new Schema<ITestTemplate>(
 
     passingMarks: { type: Number, required: true },
     isActive: { type: Boolean, default: true },
+
+    resultPublishDate: Date,
+
   },
   { timestamps: true }
 );
@@ -38,6 +41,8 @@ TestTemplateSchema.pre("validate", function (next) {
 // Indexes
 TestTemplateSchema.index({ createdBy: 1 });
 TestTemplateSchema.index({ isActive: 1 });
+TestTemplateSchema.index({ resultPublishDate: 1 });
+
 
 const TestTemplate: Model<ITestTemplate> =
   mongoose.models.TestTemplate ||

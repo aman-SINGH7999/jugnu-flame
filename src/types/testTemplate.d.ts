@@ -20,6 +20,8 @@ export interface ITestTemplate extends Document {
   passingMarks: number;        // pass/fail decide karne ke liye
   isActive: boolean;           // publish/unpublish
 
+  resultPublishDate?: Date;
+
   createdAt?: Date;
   updatedAt?: Date;
 }
